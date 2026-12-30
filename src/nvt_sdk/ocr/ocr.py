@@ -2,7 +2,7 @@
 from pathlib import Path
 from typing import Any
 
-from eke_ocr_core import OCRCore, OCRProvider, OCRResult
+from nvt_ocr_core import OCRCore, OCRProvider, OCRResult
 
 from ..manager import CoreManager
 from ..registry import CoreRegistry

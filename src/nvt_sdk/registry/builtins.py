@@ -1,11 +1,11 @@
-"""Built-in core kinds backed by EKE-Core."""
+"""Built-in core kinds backed by NVT-Core."""
 import importlib.util
 import shutil
 from functools import partial
 from collections.abc import Mapping
 from typing import Any
 
-from eke_ocr_core import OCRConfig, OCRCore, ProviderUnavailableError
+from nvt_ocr_core import OCRConfig, OCRCore, ProviderUnavailableError
 
 from .core_kind import CoreKind
 
@@ -28,7 +28,7 @@ def _check_tesseract(options: Mapping[str, Any]) -> None:
 
 def _check_paddle(options: Mapping[str, Any]) -> None:
     if importlib.util.find_spec("paddleocr") is None:
-        raise ProviderUnavailableError("Install eke-ocr-local[paddle] to use PaddleOCR")
+        raise ProviderUnavailableError("Install nvt-ocr-local[paddle] to use PaddleOCR")
 
 
 BUILTIN_KINDS = (

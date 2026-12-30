@@ -1,7 +1,7 @@
 """Internal record of one managed core and its engine."""
 from threading import Lock
 
-from eke_ocr_core import OCRProvider
+from nvt_ocr_core import OCRProvider
 
 from ..config import CoreSpec
 from .core_status import State

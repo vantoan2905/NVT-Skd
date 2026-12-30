@@ -1,7 +1,7 @@
 """Error raised when every core in a routing chain failed."""
 from collections.abc import Mapping
 
-from eke_ocr_core import OCRError
+from nvt_ocr_core import OCRError
 
 
 class AllCoresFailedError(OCRError):

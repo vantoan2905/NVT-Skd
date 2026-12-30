@@ -1,4 +1,4 @@
-# Example OCR core configuration for CoreManager.from_toml() and `eke-sdk --config`.
+# Example OCR core configuration for CoreManager.from_toml() and `nvt-sdk --config`.
 # Every key in a core table except `kind` and `enabled` is passed to the core's factory.
 
 default = "tesseract-vi"

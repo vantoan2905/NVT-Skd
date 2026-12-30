@@ -4,8 +4,8 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from eke_ocr_core import OCRCore
-from eke_sdk import OCR, OCRConfig, OCRResult, TextRegion, result_to_dict
+from nvt_ocr_core import OCRCore
+from nvt_sdk import OCR, OCRConfig, OCRResult, TextRegion, result_to_dict
 
 
 def test_sdk_passes_the_core_result_through_unchanged():

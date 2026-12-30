@@ -1,5 +1,5 @@
 """Python SDK for managing OCR cores and calling them from applications and MCP servers."""
-from eke_ocr_core import (
+from nvt_ocr_core import (
     InvalidImageError,
     OCRError,
     OCRMode,

@@ -1,6 +1,6 @@
 """MCP test server that calls the SDK; not a production server."""
 from mcp.server.fastmcp import FastMCP
-from eke_sdk import OCR, OCRResult, TextRegion, result_to_dict
+from nvt_sdk import OCR, OCRResult, TextRegion, result_to_dict
 
 
 class DemoProvider:

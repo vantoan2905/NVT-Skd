@@ -1,10 +1,10 @@
-"""Command line for inspecting and testing OCR cores: ``eke-sdk --help``."""
+"""Command line for inspecting and testing OCR cores: ``nvt-sdk --help``."""
 import argparse
 import json
 import sys
 from dataclasses import asdict
 
-from eke_ocr_core import OCRError
+from nvt_ocr_core import OCRError
 
 from .config import ConfigError
 from .manager import CoreManager
@@ -13,7 +13,7 @@ from .registry import default_registry
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="eke-sdk", description="Manage EKE OCR cores.")
+    parser = argparse.ArgumentParser(prog="nvt-sdk", description="Manage NVT OCR cores.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("kinds", help="List registered core kinds.")
     check = commands.add_parser("check", help="Check that each configured core's runtime is installed.")
@@ -47,5 +47,5 @@ def main(argv: list[str] | None = None) -> int:
                 print(result.md)
             return 0
     except (ConfigError, OCRError, KeyError, OSError) as exc:
-        print(f"eke-sdk: {exc}", file=sys.stderr)
+        print(f"nvt-sdk: {exc}", file=sys.stderr)
         return 2

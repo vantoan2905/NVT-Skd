@@ -9,7 +9,7 @@ import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from eke_sdk import OCR, OCRConfig, OCRError, OCRResult, TextRegion, UnknownProviderError, result_to_dict
+from nvt_sdk import OCR, OCRConfig, OCRError, OCRResult, TextRegion, UnknownProviderError, result_to_dict
 
 
 class FakeProvider:

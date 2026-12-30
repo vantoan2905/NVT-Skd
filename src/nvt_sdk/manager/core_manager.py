@@ -6,7 +6,7 @@ from pathlib import Path
 from threading import RLock
 from typing import Any
 
-from eke_ocr_core import (
+from nvt_ocr_core import (
     InvalidImageError,
     OCRProvider,
     OCRResult,

@@ -4,10 +4,10 @@ from time import sleep
 
 import pytest
 
-from eke_sdk import (AllCoresFailedError, ConfigError, CoreKind, CoreManager, CoreNotFoundError, CoreRegistry,
+from nvt_sdk import (AllCoresFailedError, ConfigError, CoreKind, CoreManager, CoreNotFoundError, CoreRegistry,
                      InvalidImageError, ManagerConfig, OCRError, OCRResult, ProviderUnavailableError, TextRegion,
                      UnknownProviderError)
-from eke_sdk.cli import main
+from nvt_sdk.cli import main
 
 
 class Echo:

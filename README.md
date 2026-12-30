@@ -1,17 +1,17 @@
-# EKE OCR SDK
+# NVT OCR SDK
 
-The SDK calls EKE-Core for local image and PDF recognition. Core selects a
+The SDK calls NVT-Core for local image and PDF recognition. Core selects a
 local or third-party provider and passes its `OCRResult` back to the SDK unchanged.
 Use `CoreManager` for named configurations, fallback, health checks and usage statistics.
-Applications can also [import EKE-Core directly](../EKE-Core/README.md).
+Applications can also [import NVT-Core directly](../NVT-Core/README.md).
 
 ## Install
 
-Use Python 3.12 or later. With the three sibling checkouts in the EKE-Ops
+Use Python 3.12 or later. With the three sibling checkouts in the NVT-Ops
 workspace, run the following commands from the workspace root.
 
 ```bash
-cd EKE-Skd
+cd NVT-Skd
 uv sync --locked --python 3.12
 uv run python -m pytest
 ```
@@ -19,17 +19,17 @@ uv run python -m pytest
 For pip, supply all three local packages in one command from the workspace root.
 
 ```bash
-python -m pip install ./EKE-Lib-local ./EKE-Core ./EKE-Skd
+python -m pip install ./NVT-Lib-local ./NVT-Core ./NVT-Skd
 ```
 
-For PaddleOCR, replace `./EKE-Lib-local` with `'./EKE-Lib-local[paddle]'`.
+For PaddleOCR, replace `./NVT-Lib-local` with `'./NVT-Lib-local[paddle]'`.
 Tesseract requires the executable and language data on the host. Marker and
 PaddleOCR may download models on first use.
 
 ## Receive both formats
 
 ```python
-from eke_sdk import OCR, OCRConfig, result_to_dict
+from nvt_sdk import OCR, OCRConfig, result_to_dict
 
 ocr = OCR(OCRConfig(provider="tesseract", language="vie+eng"))
 result = ocr.recognize("invoice.pdf")
@@ -53,7 +53,7 @@ propagate to the caller.
 ## Asynchronous use
 
 ```python
-from eke_sdk import OCR, result_to_dict
+from nvt_sdk import OCR, result_to_dict
 
 ocr = OCR()
 
@@ -86,7 +86,7 @@ enable_mkldnn = false
 ```
 
 ```python
-from eke_sdk import CoreManager
+from nvt_sdk import CoreManager
 
 with CoreManager.from_toml("cores.toml") as cores:
     result = cores.recognize("page.png")                  # default core, then fallback
@@ -110,7 +110,7 @@ A core can also wrap an existing provider object: `cores.add("custom", provider=
 Register a factory, and optionally a cheap check that raises `ProviderUnavailableError` when the runtime is missing:
 
 ```python
-from eke_sdk import CoreKind, default_registry
+from nvt_sdk import CoreKind, default_registry
 
 default_registry.register(CoreKind("my-onnx", factory=lambda **options: MyOnnxProvider(**options),
                                    check=my_check, description="ONNX text recognizer"))
@@ -119,7 +119,7 @@ default_registry.register(CoreKind("my-onnx", factory=lambda **options: MyOnnxPr
 A separate package can add a kind without changing this SDK by declaring an entry point that points to a `CoreKind`:
 
 ```toml
-[project.entry-points."eke_sdk.cores"]
+[project.entry-points."nvt_sdk.cores"]
 my-onnx = "my_package.ocr:MY_ONNX_KIND"
 ```
 
@@ -134,9 +134,9 @@ Tested with PaddleOCR 3.x and PaddlePaddle 3.x on CPU, through `CoreManager`:
 ### Command line
 
 ```bash
-eke-sdk kinds                                   # registered core kinds
-eke-sdk check --config cores.toml               # exit code 1 if any core is unavailable
-eke-sdk recognize page.png --config cores.toml [--core NAME] [--no-fallback] [--json]
+nvt-sdk kinds                                   # registered core kinds
+nvt-sdk check --config cores.toml               # exit code 1 if any core is unavailable
+nvt-sdk recognize page.png --config cores.toml [--core NAME] [--no-fallback] [--json]
 ```
 
 ## Call the SDK from an MCP tool
@@ -146,7 +146,7 @@ Install the SDK and the MCP server library in the server environment. This examp
 ```python
 import os
 from mcp.server.fastmcp import FastMCP
-from eke_sdk import OCR, OCRConfig, result_to_dict
+from nvt_sdk import OCR, OCRConfig, result_to_dict
 
 mcp = FastMCP("ocr")
 ocr = OCR(OCRConfig(provider="tesseract", language="eng"))
@@ -168,7 +168,7 @@ Use `catalog.count` for the number of modes and `catalog.modes` for their names,
 device, file types, and installation status.
 
 ```python
-from eke_sdk import get_ocr_modes
+from nvt_sdk import get_ocr_modes
 
 catalog = get_ocr_modes()
 print(catalog.count)

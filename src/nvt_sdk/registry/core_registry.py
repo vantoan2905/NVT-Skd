@@ -5,20 +5,20 @@ from importlib.metadata import entry_points
 from threading import Lock
 from typing import Any
 
-from eke_ocr_core import OCRProvider
+from nvt_ocr_core import OCRProvider
 
 from .builtins import BUILTIN_KINDS, create_core
 from .core_kind import CoreKind
 from .unknown_provider_error import UnknownProviderError
 
-ENTRY_POINT_GROUP = "eke_sdk.cores"
+ENTRY_POINT_GROUP = "nvt_sdk.cores"
 
 
 class CoreRegistry:
     """Maps a core kind name to its factory. Thread-safe.
 
     Third-party packages can add kinds without code changes here by declaring an
-    entry point in the ``eke_sdk.cores`` group whose object is a ``CoreKind``.
+    entry point in the ``nvt_sdk.cores`` group whose object is a ``CoreKind``.
     """
 
     def __init__(self, *, builtins: bool = True, load_entry_points: bool = True):
@@ -74,7 +74,7 @@ class CoreRegistry:
                 raise TypeError(f"Entry point {point.name!r} must be a CoreKind")
             with self._lock:
                 self._kinds.setdefault(kind.name, kind)
-        for point in entry_points(group="eke_ocr_core.providers"):
-            kind = CoreKind(point.name, partial(create_core, point.name), description="EKE-Core provider")
+        for point in entry_points(group="nvt_ocr_core.providers"):
+            kind = CoreKind(point.name, partial(create_core, point.name), description="NVT-Core provider")
             with self._lock:
                 self._kinds.setdefault(kind.name, kind)

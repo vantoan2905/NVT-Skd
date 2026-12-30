@@ -3,7 +3,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from eke_ocr_core import OCRProvider
+from nvt_ocr_core import OCRProvider
 
 Factory = Callable[..., OCRProvider]
 Check = Callable[[Mapping[str, Any]], None]
